@@ -1885,7 +1885,7 @@ td.tkm { background: rgba(23, 20, 26, .045); box-shadow: inset 0 -2px 0 rgba(23,
       '<div class="ovtot num"><b>' + OB.item1.toFixed(2) + '</b><small>MM</small><span>청구 기준 · uCUBE 0.95 MM 제외</span></div>' + bar +
       '<p class="ovst">8 ~ 9월 규격 변경 개발 8.10 MM과 10 ~ 11월 변경 · 연동 대응 10.10 MM, TMKR 신규 요청 콜버튼 3.86 MM의 합입니다. 산정 근거와 증적은 기존 장표와 같습니다.</p>' +
       '<p class="ovgo"><a href="#i1-why">지연 사유 · 증적 <span aria-hidden="true">›</span></a><a href="#i1-mm">공수 산출 · 산식 <span aria-hidden="true">›</span></a></p></div>';
-    var c2 = '<div class="ovc"><div class="ovh"><span class="ovtag t2">Item2</span><h3>2027년 7월 말까지 인력 투입형</h3><span class="ovchip">TMKR 측 주장 기준</span></div>' +
+    var c2 = '<div class="ovc"><div class="ovh"><span class="ovtag t2">Item2</span><h3>2027년 7월 말까지 인력 투입형</h3><span class="ovchip">TMKR 제안 기준</span></div>' +
       '<div class="ovtot num"><b>' + OB.item2.toFixed(2) + '</b><small>MM</small><span>12월 ~ 7월 · 월별 투입</span></div>' + obBars(false) +
       '<ul class="ob-ph">' + OB.phases.map(function (p) { return '<li><b>' + p.l + '</b><span>' + p.per + '</span><em class="num">' + p.mm.toFixed(2) + ' MM</em></li>'; }).join("") + '</ul>' +
       '<p class="ovgo"><a href="#ob-long">월별 투입 · 누적 상세 <span aria-hidden="true">›</span></a></p></div>';
@@ -1894,7 +1894,7 @@ td.tkm { background: rgba(23, 20, 26, .045); box-shadow: inset 0 -2px 0 rgba(23,
       '<h1>Option B: Item1은 22.06 MM을 그대로 두고, Item2는 2027년 7월 말까지 인력 투입 형태로 정리합니다</h1>' +
       '<p class="lede">12월부터 2월까지는 월 3 MM, 3월부터 7월까지는 월 1 MM을 투입합니다. 원장통합은 12/14 출장 대응과 1월 말 완료를 기준으로 3.50 MM을 별도로 둡니다.</p>' +
       '<div class="ov2">' + c1 + c2 + '</div>' + sum +
-      '<p class="askbar">TMKR · 다산 협의용 장표입니다. Item2 월별 투입(7월 말까지)은 TMKR 측 주장 기준이며, 산정 근거는 협의 후 확정합니다.</p></section>';
+      '<p class="askbar">TMKR · 다산 협의용 장표입니다. Item2 월별 투입(7월 말까지)은 TMKR 제안 기준이며, 세부 구성과 산정 근거는 양측 협의를 거쳐 확정합니다.</p></section>';
   }
   function vOptB2() {
     var tb = '<table class="tbl num ob-tb"><thead><tr><th>월</th><th class="r">투입 MM</th><th class="r">누적 MM</th><th>구간</th></tr></thead><tbody>' +
@@ -1904,8 +1904,8 @@ td.tkm { background: rgba(23, 20, 26, .045); box-shadow: inset 0 -2px 0 rgba(23,
     var right = '<div class="ob-side"><div class="ob-box"><small>Item2 (12월 ~ 7월)</small><b class="num">' + OB.item2.toFixed(2) + '<em>MM</em></b><span>월 3 MM × 3개월 + 월 1 MM × 5개월</span></div>' +
       '<div class="ob-box ld"><small>원장통합 (Item2와 별도)</small><b class="num">' + OB.ledger.toFixed(2) + '<em>MM</em></b><span>12/14 출장 대응, 1월 말 완료 기준</span></div>' +
       '<div class="ob-box fin"><small>Item2 + 원장통합</small><b class="num">' + (OB.item2 + OB.ledger).toFixed(2) + '<em>MM</em></b><span>Item1 ' + OB.item1.toFixed(2) + ' MM 포함 시 ' + OB.total.toFixed(2) + ' MM</span></div>' +
-      '<h3 class="blk-t">기존 Item2 안과의 차이</h3><ul class="man-ul"><li>기존 Item2는 잔여 이슈 해결 완료 시점 기준입니다. 월 15명을 유지해 12월 말 15.00 MM(11월 5 포함), 1월 말 25.00 MM입니다.</li><li>Option B는 7월 말까지 기간을 늘리는 대신 월 투입을 3 MM, 이후 1 MM로 낮춘 인력 투입형입니다. 두 안은 기준이 달라 숫자를 바로 비교할 수 없습니다.</li><li>이 안은 TMKR 측 주장 기준이며, 다산과의 협의에서 투입 인력 구성과 산정 근거를 확인해야 합니다.</li></ul></div>';
-    return '<section class="sheet i2" id="ob-long">' + sheetHead("Item2 장기안", "7월 말까지 인력 투입 (TMKR 측 주장)") +
+      '<h3 class="blk-t">기존 Item2 안과의 차이</h3><ul class="man-ul"><li>기존 Item2는 잔여 이슈 해결 완료 시점 기준입니다. 월 15명을 유지해 12월 말 15.00 MM(11월 5 포함), 1월 말 25.00 MM입니다.</li><li>Option B는 7월 말까지 기간을 늘리는 대신 월 투입을 3 MM, 이후 1 MM로 낮춘 인력 투입형입니다. 두 안은 기준이 달라 숫자를 바로 비교할 수 없습니다.</li><li>이 안은 TMKR 제안 기준이며, 투입 인력 구성과 산정 근거는 TMKR · 다산 협의에서 함께 확인합니다.</li></ul></div>';
+    return '<section class="sheet i2" id="ob-long">' + sheetHead("Item2 장기안", "7월 말까지 인력 투입 (TMKR 제안 기준)") +
       '<h2>Item2를 장기 관점으로 보면 12월부터 7월까지 모두 ' + OB.item2.toFixed(2) + ' MM이며, 원장통합 3.50 MM은 별도입니다</h2>' +
       '<p class="lede">E2E가 진행되는 12 ~ 2월에 월 3 MM을 집중하고, 3 ~ 7월에는 월 1 MM으로 유지하는 형태입니다.</p><div class="ob-cols">' + left + right + '</div></section>';
   }
@@ -1918,22 +1918,22 @@ td.tkm { background: rgba(23, 20, 26, .045); box-shadow: inset 0 -2px 0 rgba(23,
       var cur = parts.reduce(function (a, p) { return a + p.v; }, 0), f = OB.sales[k];
       var seg = function (scale, adj) { return parts.map(function (p, i) { return '<i class="sv-s ' + p.c + (adj ? " adj" : "") + '" style="height:' + Math.max(hp(p.v * scale), 2) + 'px" title="' + esc(p.l) + '"></i>'; }).join(""); };
       return '<div class="sv-g"><div class="sv-pair">' +
-        '<div class="sv-col"><b class="num">' + cur.toFixed(2) + '<em>MM</em></b><div class="sv-bar">' + seg(1, false) + '</div><span>현재 협의 공수<small>사업팀 w/ 다산</small></span></div>' +
+        '<div class="sv-col"><b class="num">' + cur.toFixed(2) + '<em>MM</em></b><div class="sv-bar">' + seg(1, false) + '</div><span>현재 협의 공수<small>다산과 협의 중</small></span></div>' +
         '<div class="sv-col"><b class="num q">영업 논의 필요</b><div class="sv-bar">' + seg(f, true) + '</div><span>영업 조율 후 (임시)<small>수치 미정</small></span></div></div>' +
         '<h3><span class="ovtag' + (tag === "Item2" ? " t2" : "") + '">' + tag + '</span>' + esc(name) + '</h3><p>' + esc(sub) + '</p></div>';
     }
     var g1 = grp("Item1", "ACOS · VDP 지연 추가 개발", [{ v: 8.10, c: "va", l: "8 ~ 9월 규격 변경 8.10" }, { v: 10.10, c: "vb", l: "10 ~ 11월 변경 · 연동 10.10" }, { v: 3.86, c: "vc", l: "콜버튼 3.86" }], "i1", "8.10 + 10.10 + 3.86 (uCUBE 0.95 MM 제외)");
     var g2 = grp("Item2", "7월 말까지 인력 투입형 + 원장통합", [{ v: OB.item2, c: "va", l: "Item2 14.00" }, { v: OB.ledger, c: "vd", l: "원장통합 3.50" }], "i2", "Item2 14.00 + 원장통합 3.50 (12월 ~ 7월)");
-    var lev = '<div class="sv-lev"><h3>영업팀이 조율할 수 있는 항목 <small>영업팀 재량 · 논의 필요</small></h3><ul>' +
+    var lev = '<div class="sv-lev"><h3>영업 검토 시 조율 가능한 항목 <small>영업팀 논의 필요</small></h3><ul>' +
       '<li><b>항목 조율</b><span>청구 항목의 범위 · 구성을 영업 관점에서 재검토</span></li>' +
-      '<li><b>영업이익률 조정</b><span>현재 산정 공수 대비 마진 구조 조정</span></li></ul>' +
-      '<p>오른쪽 막대의 높이는 "조금 줄어드는 형태"를 보여 주기 위한 임시 표현이며, 실제 조정 폭은 영업팀 논의 후 정합니다.</p></div>';
+      '<li><b>수익 구조 조정</b><span>현재 산정 공수 대비 수익률 등 사업 조건 조정</span></li></ul>' +
+      '<p>오른쪽 막대의 높이는 조정 방향을 보여 주기 위한 임시 표현이며, 실제 조정 폭은 영업 논의 후 정합니다.</p></div>';
     var lg = '<div class="lg sv-lg"><span><i class="sw2" style="background:var(--ink-2)"></i>8 ~ 9월 변경 개발 · Item2 투입</span><span><i class="sw2" style="background:var(--accent-deep)"></i>10 ~ 11월 변경 · 연동</span><span><i class="sw2" style="background:var(--accent)"></i>콜버튼</span><span><i class="sw2" style="background:#2b5bb5"></i>원장통합</span><span><i class="sw2" style="background:none;box-shadow:inset 0 0 0 1.5px var(--ink-3)"></i>영업 조율 후 (임시)</span></div>';
-    return '<section class="sheet" id="sales"><span class="sheet-no"><span class="pill main">메인</span>영업 검토용 · 사업팀 내부</span>' +
-      '<h1>현재 사업팀 논의 공수에서 영업 조율로 일부 줄어들 수 있는 형태를 임시로 그렸습니다</h1>' +
-      '<p class="lede">왼쪽 막대는 지금까지 산정해 다산과 논의 중인 공수입니다. 오른쪽 점선 막대는 영업팀이 항목 조율이나 영업이익률 조정으로 낮출 수 있는 가상의 수준이며, 수치는 정해지지 않았습니다.</p>' +
+    return '<section class="sheet" id="sales"><span class="sheet-no"><span class="pill main">메인</span>영업 검토용 · 임시</span>' +
+      '<h1>현재 협의 공수와, 영업 검토 후 일부 조정될 수 있는 형태를 임시로 나타냈습니다</h1>' +
+      '<p class="lede">왼쪽 막대는 지금까지 산정해 다산과 논의 중인 공수입니다. 오른쪽 점선 막대는 영업 검토를 거쳐 조정될 수 있는 수준을 임시로 표현한 것이며, 수치는 정해지지 않았습니다.</p>' +
       '<div class="sv-wrap"><div class="sv-chart">' + g1 + g2 + '</div>' + lev + '</div>' + lg +
-      '<p class="askbar">고객사 · TMKR 공유용이 아니라 영업 검토용입니다. 영업 조율 폭은 영업팀 논의 후 확정합니다.</p></section>';
+      '<p class="askbar">영업 검토를 위한 임시 장표이며, 조정 폭은 영업 논의 후 확정합니다.</p></section>';
   }
 
   var NAVS = [["overview", "요약"], ["i1-why", "Item1 ① 지연 사유"], ["i1-mm", "Item1 ② 공수 산출"], ["i2-plan", "Item2 ① 현황 · 진행 계획"], ["i2-man", "Item2 ② 추가 인력"], ["optb", "Option B (메인)"], ["ob-long", "Item2 장기안"], ["sales", "영업 검토용"]];
