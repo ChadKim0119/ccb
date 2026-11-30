@@ -782,9 +782,9 @@ body.editing #app .ed-ing:not(.ed-s) { outline: 2px solid var(--accent); outline
 .ob-c b { font-size: 13px; } .ob-c span { font-size: 11.5px; color: var(--ink-2); }
 .ob-ph { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 4px; }
 .ob-ph li { display: flex; gap: 10px; align-items: baseline; font-size: 13px; } .ob-ph li b { min-width: 64px; } .ob-ph li span { color: var(--ink-2); flex: 1; } .ob-ph li em { font-style: normal; font-weight: 700; }
-.ob-sum { margin-top: 14px; display: flex; align-items: center; gap: 14px; }
-.ob-sum > div { border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; } .ob-sum small { display: block; font-size: 12px; color: var(--ink-2); font-weight: 700; } .ob-sum b { font-size: 24px; } .ob-sum b em { font-size: 13px; font-style: normal; margin-left: 3px; } .ob-sum span { display: block; font-size: 11.5px; color: var(--ink-2); } .ob-sum i { font-style: normal; font-size: 20px; color: var(--ink-2); }
-.ob-sum .fin { background: var(--accent-deep); border-color: var(--accent-deep); color: #fff; margin-left: auto; } .ob-sum .fin small { color: rgba(255,255,255,.85); }
+.ob-sum { margin-top: 14px; display: flex; align-items: stretch; gap: 12px; }
+.ob-sum > div { flex: 1 1 0; min-width: 0; border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; } .ob-sum small { display: block; font-size: 12px; color: var(--ink-2); font-weight: 700; } .ob-sum b { font-size: 24px; } .ob-sum b em { font-size: 13px; font-style: normal; margin-left: 3px; } .ob-sum span { display: block; font-size: 11.5px; color: var(--ink-2); } .ob-sum i { align-self: center; font-style: normal; font-size: 20px; color: var(--ink-2); }
+.ob-sum .fin { background: var(--accent-deep); border-color: var(--accent-deep); color: #fff; } .ob-sum .fin small { color: rgba(255,255,255,.85); }
 .ob-cols { margin-top: 14px; display: grid; grid-template-columns: 1.25fr 1fr; gap: 24px; align-items: start; }
 .ob-tb td:last-child { font-size: 12.5px; color: var(--ink-2); }
 .ob-side { display: grid; gap: 10px; } .ob-box { border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; } .ob-box small { display: block; font-size: 12px; font-weight: 700; color: var(--ink-2); } .ob-box b { font-size: 26px; } .ob-box b em { font-size: 13px; font-style: normal; margin-left: 3px; } .ob-box span { display: block; font-size: 12px; color: var(--ink-2); }
