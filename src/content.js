@@ -948,3 +948,6 @@ if (require.main === module) {
   const t = module.exports.optB;
   if (t.item2 !== 14 || t.phases[0].mm + t.phases[1].mm !== 14 || t.total !== 39.56) throw new Error("optB 합계 불일치");
 }
+
+/* 8장 영업 검토용: 조정 후 막대는 임시 표현(영업팀 재량, 수치 미정). 높이 비율만 사용하고 MM 값은 화면에 쓰지 않음 */
+module.exports.optB.sales = { i1: 0.88, i2: 0.82 };

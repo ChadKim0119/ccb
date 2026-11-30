@@ -790,6 +790,20 @@ body.editing #app .ed-ing:not(.ed-s) { outline: 2px solid var(--accent); outline
 .ob-side { display: grid; gap: 10px; } .ob-box { border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; } .ob-box small { display: block; font-size: 12px; font-weight: 700; color: var(--ink-2); } .ob-box b { font-size: 26px; } .ob-box b em { font-size: 13px; font-style: normal; margin-left: 3px; } .ob-box span { display: block; font-size: 12px; color: var(--ink-2); }
 .ob-box.fin { background: var(--accent-deep); border-color: var(--accent-deep); color: #fff; } .ob-box.fin small, .ob-box.fin span { color: rgba(255,255,255,.85); }
 @media (max-width: 980px) { .ob-cols { grid-template-columns: 1fr; } .ob-sum { flex-wrap: wrap; } }
+.sv-wrap { margin-top: 14px; display: grid; grid-template-columns: 1.6fr 1fr; gap: 24px; align-items: start; }
+.sv-chart { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; }
+.sv-g h3 { margin: 10px 0 0; font-size: 14px; display: flex; gap: 8px; align-items: center; } .sv-g p { margin: 2px 0 0; font-size: 12px; color: var(--ink-2); }
+.sv-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: end; height: 372px; }
+.sv-col { display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; height: 100%; text-align: center; }
+.sv-col > b { font-size: 20px; margin-bottom: 6px; } .sv-col > b em { font-size: 12px; font-style: normal; margin-left: 2px; } .sv-col > b.q { font-size: 13px; color: var(--ink-2); }
+.sv-bar { display: flex; flex-direction: column-reverse; } .sv-bar .sv-s { display: block; width: 100%; }
+.sv-s.va { background: var(--ink-2); } .sv-s.vb { background: var(--accent-deep); } .sv-s.vc { background: var(--accent); } .sv-s.vd { background: #2b5bb5; }
+.sv-s.adj { opacity: .45; outline: 1.5px dashed var(--ink-3); outline-offset: -1.5px; }
+.sv-col > span { margin-top: 6px; font-size: 12px; font-weight: 700; } .sv-col > span small { display: block; font-weight: 400; color: var(--ink-2); }
+.sv-lev { border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; } .sv-lev h3 { margin: 0; font-size: 15px; } .sv-lev h3 small { font-weight: 400; color: var(--accent-deep); margin-left: 6px; }
+.sv-lev ul { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; } .sv-lev li { border-left: 3px solid var(--accent); padding-left: 10px; } .sv-lev li b { display: block; font-size: 14px; } .sv-lev li span { font-size: 12.5px; color: var(--ink-2); }
+.sv-lev p { margin: 12px 0 0; font-size: 12px; color: var(--ink-2); }
+@media (max-width: 980px) { .sv-wrap { grid-template-columns: 1fr; } }
 .man-cols { margin-top: 16px; display: grid; grid-template-columns: 1fr 1.3fr; gap: 36px; align-items: start; }
 .man-ul { margin: 14px 0 0; padding-left: 18px; font-size: 13.5px; line-height: 1.6; color: var(--ink-2); } .man-ul li + li { margin-top: 7px; } .man-ul li:last-child { color: var(--ink); font-weight: 600; }
 #i2-man .man-cards { gap: 12px; } #i2-man .man-cards .mc { padding: 12px 16px; } #i2-man .manend { gap: 12px; } #i2-man .manend > div { padding: 12px 16px; }
@@ -1896,9 +1910,35 @@ td.tkm { background: rgba(23, 20, 26, .045); box-shadow: inset 0 -2px 0 rgba(23,
       '<p class="lede">E2E가 진행되는 12 ~ 2월에 월 3 MM을 집중하고, 3 ~ 7월에는 월 1 MM으로 유지하는 형태입니다.</p><div class="ob-cols">' + left + right + '</div></section>';
   }
 
-  var NAVS = [["overview", "요약"], ["i1-why", "Item1 ① 지연 사유"], ["i1-mm", "Item1 ② 공수 산출"], ["i2-plan", "Item2 ① 현황 · 진행 계획"], ["i2-man", "Item2 ② 추가 인력"], ["optb", "Option B (메인)"], ["ob-long", "Item2 장기안"]];
+
+  /* ── 8장 영업 검토용 (사업팀 내부 · 조정 후 막대는 임시) ── */
+  function vSales() {
+    var H = 300, mx = OB.item1, hp = function (v) { return Math.round(v / mx * H); };
+    function grp(tag, name, parts, k, sub) {
+      var cur = parts.reduce(function (a, p) { return a + p.v; }, 0), f = OB.sales[k];
+      var seg = function (scale, adj) { return parts.map(function (p, i) { return '<i class="sv-s ' + p.c + (adj ? " adj" : "") + '" style="height:' + Math.max(hp(p.v * scale), 2) + 'px" title="' + esc(p.l) + '"></i>'; }).join(""); };
+      return '<div class="sv-g"><div class="sv-pair">' +
+        '<div class="sv-col"><b class="num">' + cur.toFixed(2) + '<em>MM</em></b><div class="sv-bar">' + seg(1, false) + '</div><span>현재 협의 공수<small>사업팀 w/ 다산</small></span></div>' +
+        '<div class="sv-col"><b class="num q">영업 논의 필요</b><div class="sv-bar">' + seg(f, true) + '</div><span>영업 조율 후 (임시)<small>수치 미정</small></span></div></div>' +
+        '<h3><span class="ovtag' + (tag === "Item2" ? " t2" : "") + '">' + tag + '</span>' + esc(name) + '</h3><p>' + esc(sub) + '</p></div>';
+    }
+    var g1 = grp("Item1", "ACOS · VDP 지연 추가 개발", [{ v: 8.10, c: "va", l: "8 ~ 9월 규격 변경 8.10" }, { v: 10.10, c: "vb", l: "10 ~ 11월 변경 · 연동 10.10" }, { v: 3.86, c: "vc", l: "콜버튼 3.86" }], "i1", "8.10 + 10.10 + 3.86 (uCUBE 0.95 MM 제외)");
+    var g2 = grp("Item2", "7월 말까지 인력 투입형 + 원장통합", [{ v: OB.item2, c: "va", l: "Item2 14.00" }, { v: OB.ledger, c: "vd", l: "원장통합 3.50" }], "i2", "Item2 14.00 + 원장통합 3.50 (12월 ~ 7월)");
+    var lev = '<div class="sv-lev"><h3>영업팀이 조율할 수 있는 항목 <small>영업팀 재량 · 논의 필요</small></h3><ul>' +
+      '<li><b>항목 조율</b><span>청구 항목의 범위 · 구성을 영업 관점에서 재검토</span></li>' +
+      '<li><b>영업이익률 조정</b><span>현재 산정 공수 대비 마진 구조 조정</span></li></ul>' +
+      '<p>오른쪽 막대의 높이는 "조금 줄어드는 형태"를 보여 주기 위한 임시 표현이며, 실제 조정 폭은 영업팀 논의 후 정합니다.</p></div>';
+    var lg = '<div class="lg sv-lg"><span><i class="sw2" style="background:var(--ink-2)"></i>8 ~ 9월 변경 개발 · Item2 투입</span><span><i class="sw2" style="background:var(--accent-deep)"></i>10 ~ 11월 변경 · 연동</span><span><i class="sw2" style="background:var(--accent)"></i>콜버튼</span><span><i class="sw2" style="background:#2b5bb5"></i>원장통합</span><span><i class="sw2" style="background:none;box-shadow:inset 0 0 0 1.5px var(--ink-3)"></i>영업 조율 후 (임시)</span></div>';
+    return '<section class="sheet" id="sales"><span class="sheet-no"><span class="pill main">메인</span>영업 검토용 · 사업팀 내부</span>' +
+      '<h1>현재 사업팀 논의 공수에서 영업 조율로 일부 줄어들 수 있는 형태를 임시로 그렸습니다</h1>' +
+      '<p class="lede">왼쪽 막대는 지금까지 산정해 다산과 논의 중인 공수입니다. 오른쪽 점선 막대는 영업팀이 항목 조율이나 영업이익률 조정으로 낮출 수 있는 가상의 수준이며, 수치는 정해지지 않았습니다.</p>' +
+      '<div class="sv-wrap"><div class="sv-chart">' + g1 + g2 + '</div>' + lev + '</div>' + lg +
+      '<p class="askbar">고객사 · TMKR 공유용이 아니라 영업 검토용입니다. 영업 조율 폭은 영업팀 논의 후 확정합니다.</p></section>';
+  }
+
+  var NAVS = [["overview", "요약"], ["i1-why", "Item1 ① 지연 사유"], ["i1-mm", "Item1 ② 공수 산출"], ["i2-plan", "Item2 ① 현황 · 진행 계획"], ["i2-man", "Item2 ② 추가 인력"], ["optb", "Option B (메인)"], ["ob-long", "Item2 장기안"], ["sales", "영업 검토용"]];
   $("nav").innerHTML = NAVS.map(function (n) { return '<a href="#' + n[0] + '">' + n[1] + '</a>'; }).join("") + '<span class="sep"></span><a href="#appendix">Appendix</a>';
-  $("app").innerHTML = vOverview() + vI1Why() + vI1Mm() + vI2Plan() + vI2Man() + vOptB() + vOptB2() + vAppendix();
+  $("app").innerHTML = vOverview() + vI1Why() + vI1Mm() + vI2Plan() + vI2Man() + vOptB() + vOptB2() + vSales() + vAppendix();
   /* 같은 부록으로 가는 링크는 어디서나 같은 이름: "코드 + 부록 제목(끝 괄호 설명 제외)" */
   var LINKNAME = {};
   NAVS.forEach(function (n) { var m = n[1].match(/^(Item\d [①②])/); if (m) LINKNAME[n[0]] = { code: m[1], name: n[1] }; });
