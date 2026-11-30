@@ -56,6 +56,12 @@
    "h": "DVT 통합 992 TC 중 Pass 656건(66.1%), Fail 2건, NT 334건임.&nbsp; 이와 함께 VDP 서버 영향으로 e-Care 관련 E2E는 현재 진행이 불가하여, 초반 E2E는 GS TC 위주로 진행할 예정임."
   },
   {
+   "p": "optb",
+   "path": "1",
+   "o": "Option B: Item1은 22.06 MM을 그대로 두고, Item2는 2027년 7월 말까지 인력 투입 형태로 정리합니다",
+   "h": "[Option B] Item1은 22.06 MM, Item2는 2027년 7월 말까지의 인력 투입 형태로 정리한 내용입니다."
+  },
+  {
    "p": "overview",
    "path": "1",
    "o": "Item1 ACOS · VDP 지연에 따른 추가 개발 22.06 MM과 Item2 DVT 개발 인력 유지의 공수 인정을 요청드립니다",
