@@ -775,6 +775,21 @@ body.editing #app .ed-ing:not(.ed-s) { outline: 2px solid var(--accent); outline
 @media (max-width: 600px) { .nd-frame { grid-template-columns: 1fr; } }
 .nd-need { background: #eef1f8; border-left: 4px solid var(--i2); padding: 8px 12px; border-radius: 4px; color: var(--ink) !important; font-weight: 600; font-size: 13px; }
 @media (max-width: 980px) { .blk5 { grid-template-columns: 1fr; } .ccb-cols { grid-template-columns: 1fr; } }
+.ob-bars { margin-top: 10px; height: 96px; display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; align-items: end; }
+.ob-bars.big { height: 140px; }
+.ob-c { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 3px; min-width: 0; }
+.ob-c i { width: 100%; background: var(--line); border-radius: 4px 4px 0 0; } .ob-c i.hi { background: var(--accent); }
+.ob-c b { font-size: 13px; } .ob-c span { font-size: 11.5px; color: var(--ink-2); }
+.ob-ph { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 4px; }
+.ob-ph li { display: flex; gap: 10px; align-items: baseline; font-size: 13px; } .ob-ph li b { min-width: 64px; } .ob-ph li span { color: var(--ink-2); flex: 1; } .ob-ph li em { font-style: normal; font-weight: 700; }
+.ob-sum { margin-top: 14px; display: flex; align-items: center; gap: 14px; }
+.ob-sum > div { border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; } .ob-sum small { display: block; font-size: 12px; color: var(--ink-2); font-weight: 700; } .ob-sum b { font-size: 24px; } .ob-sum b em { font-size: 13px; font-style: normal; margin-left: 3px; } .ob-sum span { display: block; font-size: 11.5px; color: var(--ink-2); } .ob-sum i { font-style: normal; font-size: 20px; color: var(--ink-2); }
+.ob-sum .fin { background: var(--accent-deep); border-color: var(--accent-deep); color: #fff; margin-left: auto; } .ob-sum .fin small { color: rgba(255,255,255,.85); }
+.ob-cols { margin-top: 14px; display: grid; grid-template-columns: 1.25fr 1fr; gap: 24px; align-items: start; }
+.ob-tb td:last-child { font-size: 12.5px; color: var(--ink-2); }
+.ob-side { display: grid; gap: 10px; } .ob-box { border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; } .ob-box small { display: block; font-size: 12px; font-weight: 700; color: var(--ink-2); } .ob-box b { font-size: 26px; } .ob-box b em { font-size: 13px; font-style: normal; margin-left: 3px; } .ob-box span { display: block; font-size: 12px; color: var(--ink-2); }
+.ob-box.fin { background: var(--accent-deep); border-color: var(--accent-deep); color: #fff; } .ob-box.fin small, .ob-box.fin span { color: rgba(255,255,255,.85); }
+@media (max-width: 980px) { .ob-cols { grid-template-columns: 1fr; } .ob-sum { flex-wrap: wrap; } }
 .man-cols { margin-top: 16px; display: grid; grid-template-columns: 1fr 1.3fr; gap: 36px; align-items: start; }
 .man-ul { margin: 14px 0 0; padding-left: 18px; font-size: 13.5px; line-height: 1.6; color: var(--ink-2); } .man-ul li + li { margin-top: 7px; } .man-ul li:last-child { color: var(--ink); font-weight: 600; }
 #i2-man .man-cards { gap: 12px; } #i2-man .man-cards .mc { padding: 12px 16px; } #i2-man .manend { gap: 12px; } #i2-man .manend > div { padding: 12px 16px; }
@@ -1841,9 +1856,49 @@ td.tkm { background: rgba(23, 20, 26, .045); box-shadow: inset 0 -2px 0 rgba(23,
   /* ── mount ── */
   $("chg").innerHTML = '변경 이력 <b>' + esc(D.meta.changelog[0].v) + '</b>'; $("ver").textContent = D.meta.changelog[0].v; $("chg").setAttribute("aria-label", "이 장표의 변경 이력, 현재 " + D.meta.changelog[0].v);
   $("brand").innerHTML = '<a class="brand-a" href="#overview" title="요약(첫 장표)으로 이동">' + esc(D.meta.short || D.meta.title) + ' <span>· ' + esc(D.meta.owner) + ' ' + esc(D.meta.project) + ' · ' + esc(D.meta.date) + '</span></a>';
-  var NAVS = [["overview", "요약"], ["i1-why", "Item1 ① 지연 사유"], ["i1-mm", "Item1 ② 공수 산출"], ["i2-plan", "Item2 ① 현황 · 진행 계획"], ["i2-man", "Item2 ② 추가 인력"]];
+
+  /* ── 6 · 7장 Option B (TMKR · 다산 협의용) ── */
+  var OB = D.optB;
+  function obBars(big) {
+    var mx = 3;
+    return '<div class="ob-bars num' + (big ? " big" : "") + '">' + OB.rows.map(function (r) { return '<div class="ob-c"><b>' + r.v + '</b><i class="' + (r.v >= 3 ? "hi" : "") + '" style="height:' + (r.v / mx * 100) + '%"></i><span>' + r.m + '</span></div>'; }).join("") + '</div>';
+  }
+  function vOptB() {
+    var a = [["8.10", "8 ~ 9월 ACOS 규격 변경 추가 개발", "s0"], ["10.10", "10 ~ 11월 변경 · 연동 대응", "s1"], ["3.86", "e-Care 콜버튼", "s2"]];
+    var bar = '<div class="scale-bar num ov-bar">' + a.map(function (x) { return '<div class="' + x[2] + '" style="width:' + (+x[0] / OB.item1 * 100).toFixed(2) + '%">' + x[0] + '</div>'; }).join("") + '</div>' +
+      '<div class="scale-cap ov-cap">' + a.map(function (x) { return '<div style="width:' + (+x[0] / OB.item1 * 100).toFixed(2) + '%"><b>' + x[1] + '</b></div>'; }).join("") + '</div>';
+    var c1 = '<div class="ovc"><div class="ovh"><span class="ovtag">Item1</span><h3>ACOS · VDP 지연 추가 개발</h3><span class="ovchip">기존 내용 동일</span></div>' +
+      '<div class="ovtot num"><b>' + OB.item1.toFixed(2) + '</b><small>MM</small><span>청구 기준 · uCUBE 0.95 MM 제외</span></div>' + bar +
+      '<p class="ovst">8 ~ 9월 규격 변경 개발 8.10 MM과 10 ~ 11월 변경 · 연동 대응 10.10 MM, TMKR 신규 요청 콜버튼 3.86 MM의 합입니다. 산정 근거와 증적은 기존 장표와 같습니다.</p>' +
+      '<p class="ovgo"><a href="#i1-why">지연 사유 · 증적 <span aria-hidden="true">›</span></a><a href="#i1-mm">공수 산출 · 산식 <span aria-hidden="true">›</span></a></p></div>';
+    var c2 = '<div class="ovc"><div class="ovh"><span class="ovtag t2">Item2</span><h3>2027년 7월 말까지 인력 투입형</h3><span class="ovchip">TMKR 측 주장 기준</span></div>' +
+      '<div class="ovtot num"><b>' + OB.item2.toFixed(2) + '</b><small>MM</small><span>12월 ~ 7월 · 월별 투입</span></div>' + obBars(false) +
+      '<ul class="ob-ph">' + OB.phases.map(function (p) { return '<li><b>' + p.l + '</b><span>' + p.per + '</span><em class="num">' + p.mm.toFixed(2) + ' MM</em></li>'; }).join("") + '</ul>' +
+      '<p class="ovgo"><a href="#ob-long">월별 투입 · 누적 상세 <span aria-hidden="true">›</span></a></p></div>';
+    var sum = '<div class="ob-sum num"><div><small>Item1</small><b>' + OB.item1.toFixed(2) + '</b></div><i>+</i><div><small>Item2 (~ 7월 말)</small><b>' + OB.item2.toFixed(2) + '</b></div><i>+</i><div class="ld"><small>원장통합 (별도)</small><b>' + OB.ledger.toFixed(2) + '</b><span>12/14 출장 대응 · 1월 말 완료 기준</span></div><i>=</i><div class="fin"><small>Option B 합계</small><b>' + OB.total.toFixed(2) + '<em>MM</em></b></div></div>';
+    return '<section class="sheet hero ov" id="optb"><span class="sheet-no"><span class="pill main">메인</span>Option B · Item1 + Item2 (7월 말까지 인력 투입형)</span>' +
+      '<h1>Option B: Item1은 22.06 MM을 그대로 두고, Item2는 2027년 7월 말까지 인력 투입 형태로 정리합니다</h1>' +
+      '<p class="lede">12월부터 2월까지는 월 3 MM, 3월부터 7월까지는 월 1 MM을 투입합니다. 원장통합은 12/14 출장 대응과 1월 말 완료를 기준으로 3.50 MM을 별도로 둡니다.</p>' +
+      '<div class="ov2">' + c1 + c2 + '</div>' + sum +
+      '<p class="askbar">TMKR · 다산 협의용 장표입니다. Item2 월별 투입(7월 말까지)은 TMKR 측 주장 기준이며, 산정 근거는 협의 후 확정합니다.</p></section>';
+  }
+  function vOptB2() {
+    var tb = '<table class="tbl num ob-tb"><thead><tr><th>월</th><th class="r">투입 MM</th><th class="r">누적 MM</th><th>구간</th></tr></thead><tbody>' +
+      OB.rows.map(function (r, i) { return '<tr><td>' + r.m + '</td><td class="r">' + r.v.toFixed(2) + '</td><td class="r">' + r.acc.toFixed(2) + '</td><td>' + (i < 3 ? (i === 0 ? "월 3 MM · Kensho E2E 진행 구간(11/23 ~ 2/26)과 겹침" : "월 3 MM") : (i === 3 ? "월 1 MM · E2E 종료(2/26) 이후" : "월 1 MM")) + '</td></tr>'; }).join("") +
+      '<tr class="tot"><td>합계</td><td class="r">' + OB.item2.toFixed(2) + '</td><td class="r">' + OB.item2.toFixed(2) + '</td><td>12 ~ 2월 9.00 + 3 ~ 7월 5.00</td></tr></tbody></table>';
+    var left = '<div class="ovc"><h3 class="blk-t" style="margin-top:0">월별 투입 · 누적</h3>' + obBars(true) + tb + '</div>';
+    var right = '<div class="ob-side"><div class="ob-box"><small>Item2 (12월 ~ 7월)</small><b class="num">' + OB.item2.toFixed(2) + '<em>MM</em></b><span>월 3 MM × 3개월 + 월 1 MM × 5개월</span></div>' +
+      '<div class="ob-box ld"><small>원장통합 (Item2와 별도)</small><b class="num">' + OB.ledger.toFixed(2) + '<em>MM</em></b><span>12/14 출장 대응, 1월 말 완료 기준</span></div>' +
+      '<div class="ob-box fin"><small>Item2 + 원장통합</small><b class="num">' + (OB.item2 + OB.ledger).toFixed(2) + '<em>MM</em></b><span>Item1 ' + OB.item1.toFixed(2) + ' MM 포함 시 ' + OB.total.toFixed(2) + ' MM</span></div>' +
+      '<h3 class="blk-t">기존 Item2 안과의 차이</h3><ul class="man-ul"><li>기존 Item2는 잔여 이슈 해결 완료 시점 기준입니다. 월 15명을 유지해 12월 말 15.00 MM(11월 5 포함), 1월 말 25.00 MM입니다.</li><li>Option B는 7월 말까지 기간을 늘리는 대신 월 투입을 3 MM, 이후 1 MM로 낮춘 인력 투입형입니다. 두 안은 기준이 달라 숫자를 바로 비교할 수 없습니다.</li><li>이 안은 TMKR 측 주장 기준이며, 다산과의 협의에서 투입 인력 구성과 산정 근거를 확인해야 합니다.</li></ul></div>';
+    return '<section class="sheet i2" id="ob-long">' + sheetHead("Item2 장기안", "7월 말까지 인력 투입 (TMKR 측 주장)") +
+      '<h2>Item2를 장기 관점으로 보면 12월부터 7월까지 모두 ' + OB.item2.toFixed(2) + ' MM이며, 원장통합 3.50 MM은 별도입니다</h2>' +
+      '<p class="lede">E2E가 진행되는 12 ~ 2월에 월 3 MM을 집중하고, 3 ~ 7월에는 월 1 MM으로 유지하는 형태입니다.</p><div class="ob-cols">' + left + right + '</div></section>';
+  }
+
+  var NAVS = [["overview", "요약"], ["i1-why", "Item1 ① 지연 사유"], ["i1-mm", "Item1 ② 공수 산출"], ["i2-plan", "Item2 ① 현황 · 진행 계획"], ["i2-man", "Item2 ② 추가 인력"], ["optb", "Option B (메인)"], ["ob-long", "Item2 장기안"]];
   $("nav").innerHTML = NAVS.map(function (n) { return '<a href="#' + n[0] + '">' + n[1] + '</a>'; }).join("") + '<span class="sep"></span><a href="#appendix">Appendix</a>';
-  $("app").innerHTML = vOverview() + vI1Why() + vI1Mm() + vI2Plan() + vI2Man() + vAppendix();
+  $("app").innerHTML = vOverview() + vI1Why() + vI1Mm() + vI2Plan() + vI2Man() + vOptB() + vOptB2() + vAppendix();
   /* 같은 부록으로 가는 링크는 어디서나 같은 이름: "코드 + 부록 제목(끝 괄호 설명 제외)" */
   var LINKNAME = {};
   NAVS.forEach(function (n) { var m = n[1].match(/^(Item\d [①②])/); if (m) LINKNAME[n[0]] = { code: m[1], name: n[1] }; });

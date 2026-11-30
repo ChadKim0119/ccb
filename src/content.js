@@ -932,3 +932,19 @@ if (require.main === module) {
   console.log("tasks", d.appendix.dvtEffort.tasks.oct.rows.length, sum(d.appendix.dvtEffort.tasks.oct.rows.map((r) => r.md)), d.appendix.dvtEffort.tasks.nov.rows.length, sum(d.appendix.dvtEffort.tasks.nov.rows.map((r) => r.md)));
   fs.writeFileSync(path.join(__dirname, "content.json"), JSON.stringify(d));
 }
+
+/* ── 2026.12 Option B (TMKR 협의 · 다산 협의용): 6 · 7장 ── */
+{
+  const months = [["12월", 3], ["1월", 3], ["2월", 3], ["3월", 1], ["4월", 1], ["5월", 1], ["6월", 1], ["7월", 1]];
+  let acc = 0;
+  const rows = months.map(([m, v]) => { acc += v; return { m, v, acc }; });
+  const item2 = rows[rows.length - 1].acc; // 14.00
+  const ledger = 3.5, item1 = 22.06;
+  module.exports.optB = {
+    item1, item2, ledger, total: +(item1 + item2 + ledger).toFixed(2),
+    rows, // 월별 투입 MM · 누적
+    phases: [{ l: "12 ~ 2월", per: "3 MM / 월 × 3개월", mm: 9 }, { l: "3 ~ 7월", per: "1 MM / 월 × 5개월", mm: 5 }],
+  };
+  const t = module.exports.optB;
+  if (t.item2 !== 14 || t.phases[0].mm + t.phases[1].mm !== 14 || t.total !== 39.56) throw new Error("optB 합계 불일치");
+}
